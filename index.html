@@ -13,8 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px 40px}
-header{background:#d71920;color:#fff;border-bottom:6px solid #111;padding:28px max(5vw,16px) 24px}
-header .in{max-width:1200px;margin:0 auto}
+header{background:#d71920;color:#fff;border-bottom:6px solid #111;padding:28px clamp(16px,3vw,32px) 24px;width:calc(100% - 32px);max-width:1168px;margin:0 auto;border-radius:0 0 10px 10px}
 .upd{display:inline-block;background:#111;color:#fff;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:6px;margin-top:8px}
 h1{font:700 clamp(26px,6vw,38px)/1.05 'Space Grotesk',sans-serif;margin:0 0 6px;text-wrap:balance}
 .big{font:700 clamp(52px,16vw,88px)/1 'Space Grotesk',sans-serif;margin:14px 0 2px}
