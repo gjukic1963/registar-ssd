@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registar ŠSD – neažurirani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: radni, jasan pregled za mobitel
+   IDEA: popis za prozivku – županija po županija
+   PICTURE: velika brojka neažuriranih + traka po županiji
+   COLOUR and TYPE: HŠSS crvena, crna, srebrna; Space Grotesk + Inter
+   LAYOUT: jedan stupac, kartice koje se otvaraju dodirom */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0f);--ink:light-dark(#111,#eee);--mute:light-dark(#5f6266,#a7aaae);--line:light-dark(#d4d6d9,#2b2c2f);--red:#d71920;--redink:light-dark(#c8161d,#ff4b52);--silver:light-dark(#c0c3c7,#8e9196);--card:light-dark(#f2f3f4,#18191b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+header{background:#d71920;color:#fff;border-bottom:6px solid #111;padding:28px max(5vw,16px) 24px}
+header .in{max-width:760px;margin:0 auto}
+.upd{display:inline-block;background:#111;color:#fff;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:6px;margin-top:8px}
+h1{font:700 clamp(26px,6vw,38px)/1.05 'Space Grotesk',sans-serif;margin:0 0 6px;text-wrap:balance}
+.big{font:700 clamp(52px,16vw,88px)/1 'Space Grotesk',sans-serif;margin:14px 0 2px}
+.sub{font-size:15px}
+.bar0{height:10px;background:#c0c3c7;border-radius:5px;margin-top:12px;overflow:hidden}.bar0 i{display:block;height:100%;background:#111}
+.search{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line)}
+input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
+input:focus{outline:2px solid var(--redink);outline-offset:1px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:14px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--redink)}
+.zn{font-weight:600;font-size:16px}
+.n{font:700 24px 'Space Grotesk',sans-serif;color:var(--redink);text-align:right;white-space:nowrap}
+.meta{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.bar{flex:1;height:6px;background:var(--silver);opacity:.9;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--redink)}
+details[open] summary .zn::after{content:' ▴';color:var(--mute)}summary .zn::after{content:' ▾';color:var(--mute)}
+ol{margin:0 0 14px;padding:0 0 0 2.2em}
+li{padding:7px 0;border-top:1px dashed var(--line)}
+li b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+li span{font-size:13px;color:var(--mute)}
+.ok{color:var(--ink);font-weight:600;padding:0 0 14px}
+.empty{padding:24px 0;color:var(--mute)}
+mark{background:#d71920;color:#fff;border-radius:2px}
+footer{font-size:13px;color:var(--mute);margin-top:20px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--silver);background:var(--card);color:var(--ink);cursor:pointer}button:hover{border-color:var(--redink)}
+</style></head><body>
+<header><div class="in"><h1>Registar ŠSD 2026./2027. – škole koje nisu ažurirale podatke</h1>
+<div class="upd" id="upd">Učitavam…</div>
+<div class="big" id="big"></div><div class="sub" id="sub"></div><div class="bar0"><i id="b0"></i></div></div></header>
+<div class="wrap">
+<div class="search"><input id="q" type="search" placeholder="Traži školu, mjesto ili županiju" autocomplete="off">
+<div class="btns"><button id="all" type="button">Otvori sve</button><button id="none" type="button">Zatvori sve</button></div></div>
+<div id="list"></div>
+<footer>Stanje na dan <span id="upd2"></span>. Dodirni županiju za popis škola. Izvor: izvoz iz registra ŠSD.</footer>
+</div>
+<script>
+(async()=>{
+let J;try{J=await (await fetch('data.json',{cache:'no-store'})).json()}catch(e){document.getElementById('list').innerHTML='<div class="empty">Podaci se nisu učitali. Osvježi stranicu.</div>';return}
+const D=J.D;
+document.getElementById('upd').textContent='Ažurirano: '+J.upd;document.getElementById('upd2').textContent=J.upd;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const hl=(s,q)=>{if(!q)return esc(s);const f=fold(s),i=f.indexOf(q);if(i<0)return esc(s);return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const N=D.reduce((a,x)=>a+x.s.length,0),T=D.reduce((a,x)=>a+x.t,0),mx=Math.max(...D.map(x=>x.s.length));
+document.getElementById('big').textContent=N;
+document.getElementById('sub').textContent=`od ${T} škola nije ažuriralo registar (${(N/T*100).toFixed(1).replace('.',',')} %)`;
+document.getElementById('b0').style.width=(N/T*100)+'%';
+const L=document.getElementById('list'),Q=document.getElementById('q');
+function render(){
+ const q=fold(Q.value.trim());
+ const out=D.map(x=>{
+  const zm=q&&fold(x.z).includes(q);
+  const s=q&&!zm?x.s.filter(([a,b])=>fold(a).includes(q)||fold(b).includes(q)):x.s;
+  if(q&&!zm&&!s.length)return'';
+  const pct=x.s.length/x.t*100;
+  return `<details${q&&!zm?' open':''}><summary><span class="zn">${hl(x.z.replace(' ŽUPANIJA',''),zm?q:'')}</span><span class="n">${x.s.length}</span>
+  <span class="meta"><span class="bar"><i style="width:${x.s.length/mx*100}%"></i></span>${pct.toFixed(1).replace('.',',')} % od ${x.t}</span></summary>
+  ${x.s.length?`<ol>${s.map(([a,b])=>`<li><b>${hl(a,zm?'':q)}</b><span>${hl(b,zm?'':q)}</span></li>`).join('')}</ol>`:'<div class="ok">Sve škole su ažurirale.</div>'}</details>`}).join('');
+ L.innerHTML=out||'<div class="empty">Nema rezultata.</div>';
+}
+Q.addEventListener('input',render);
+document.getElementById('all').addEventListener('click',()=>L.querySelectorAll('details').forEach(d=>d.open=true));
+document.getElementById('none').addEventListener('click',()=>L.querySelectorAll('details').forEach(d=>d.open=false));
+render();
+})();
+</script></body></html>
