@@ -12,9 +12,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 40px}
 header{background:#d71920;color:#fff;border-bottom:6px solid #111;padding:28px max(5vw,16px) 24px}
-header .in{max-width:760px;margin:0 auto}
+header .in{max-width:1200px;margin:0 auto}
 .upd{display:inline-block;background:#111;color:#fff;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:6px;margin-top:8px}
 h1{font:700 clamp(26px,6vw,38px)/1.05 'Space Grotesk',sans-serif;margin:0 0 6px;text-wrap:balance}
 .big{font:700 clamp(52px,16vw,88px)/1 'Space Grotesk',sans-serif;margin:14px 0 2px}
@@ -82,4 +82,5 @@ document.getElementById('all').addEventListener('click',()=>L.querySelectorAll('
 document.getElementById('none').addEventListener('click',()=>L.querySelectorAll('details').forEach(d=>d.open=false));
 render();
 })();
+{const post=()=>{try{parent.postMessage({registarSSD:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(e){}};const ro=new ResizeObserver(post);ro.observe(document.body);addEventListener('load',post)}
 </script></body></html>
