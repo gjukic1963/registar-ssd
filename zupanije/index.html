@@ -54,6 +54,11 @@ h2.ps{font:700 20px 'Space Grotesk',sans-serif;margin:28px 0 2px;padding-top:14p
 .psn{font-size:13.5px;color:var(--mute);margin:0 0 4px}
 .psk{opacity:.85}
 td.pm{color:var(--mute)}
+.nula{display:inline-block;min-width:1.9em;text-align:center;font-weight:700;color:var(--good);background:var(--goodbg);border-radius:12px;padding:0 6px;animation:puls 2.4s ease-in-out infinite}
+@keyframes puls{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(24,121,78,.35)}50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(24,121,78,0)}}
+.zpuls{color:var(--good);animation:zp 3.2s ease-in-out infinite}
+@keyframes zp{0%,100%{opacity:1}50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.nula,.zpuls{animation:none}}
 footer{font-size:13px;color:var(--mute);margin-top:22px;line-height:1.5}
 footer p{margin:4px 0}
 </style></head><body>
@@ -88,6 +93,7 @@ const parse=()=>{const h=new URLSearchParams(location.hash.slice(1));S.v=h.get('
 const save=()=>{const h=new URLSearchParams();h.set('v',S.v);if(S.z!=='')h.set('z',fold(short(D[S.z].z)).replace(/\s+/g,'-'));if(S.f!=='ne')h.set('f',S.f);history.replaceState(null,'','#'+h)};
 // klasifikacija škole za aktivni prikaz
 const M0=s=>!s[6];
+const z0=n=>n?n:'<span class="nula" title="Sve škole su obavile posao – bravo!">0</span>';
 const PG={G:'glazbena / plesna / umjetnička',L:'likovna',A:'alternativna / međunarodna'};
 const cls=s=>S.v==='a'?(s[3]?'g':'b'):(s[4]==='D'?'g':s[4]==='N'?'b':'n0');
 const cnt=list=>{const c={g:0,b:0,n0:0};list.forEach(s=>c[cls(s)]++);return c};
@@ -120,7 +126,7 @@ function render(){
    h+=hits.length?`<ul class="sk">${hits.slice(0,200).map(([s,z])=>item(s,q,z)).join('')}</ul>`:'<div class="empty">Nema rezultata.</div>';
   }else{
    h+=`<table><thead><tr><th>Županija</th><th class="bar">Udio</th><th class="r">${L.g}</th><th class="r">${L.b}</th>${S.v==='o'?'<th class="r">Nema akta</th>':''}<th class="r">Ukupno</th><th class="r" title="Umjetničke škole bez ŠSD-a – ne ulaze u postotak">Posebna sk.</th></tr></thead><tbody>`+
-   D.map((x,i)=>{const m=x.s.filter(M0),c=cnt(m),t=m.length,p=x.s.length-t;return `<tr class="cz" tabindex="0" data-i="${i}"><td class="zn">${esc(x.z)}</td><td class="bar">${stack(c,t)}</td><td class="r">${c.g}</td><td class="r">${c.b}</td>${S.v==='o'?`<td class="r">${c.n0}</td>`:''}<td class="r">${t}</td><td class="r pm">${p||''}</td></tr>`}).join('')+'</tbody></table><p class="legend">Odaberite županiju za popis škola.</p>';
+   D.map((x,i)=>{const m=x.s.filter(M0),c=cnt(m),t=m.length,p=x.s.length-t;return `<tr class="cz" tabindex="0" data-i="${i}"><td class="zn">${(c.b+(S.v==='o'?c.n0:0))===0?`<span class="zpuls">${esc(x.z)}</span>`:esc(x.z)}</td><td class="bar">${stack(c,t)}</td><td class="r">${c.g}</td><td class="r">${z0(c.b)}</td>${S.v==='o'?`<td class="r">${z0(c.n0)}</td>`:''}<td class="r">${t}</td><td class="r pm">${p||''}</td></tr>`}).join('')+'</tbody></table><p class="legend">Odaberite županiju za popis škola.</p>';
   }
   M.innerHTML=h;
   M.querySelectorAll('tr.cz').forEach(tr=>{const go=()=>{S.z=tr.dataset.i;S.f='ne';save();render();scrollTo(0,0)};tr.addEventListener('click',go);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
