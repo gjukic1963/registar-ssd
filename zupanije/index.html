@@ -113,7 +113,7 @@ const why=s=>{
 const lab=S=>S.v==='a'?{g:'Ažurirale',b:'Nisu ažurirale',n0:''}:{g:'Zadovoljava',b:'Ne zadovoljava',n0:'Nema akta'};
 const stack=(c,t)=>`<div class="stack" role="img" aria-label="${esc(Object.entries(lab(S)).filter(([k,v])=>v).map(([k,v])=>v+' '+c[k]).join(', '))}">${['g','b','n0'].filter(k=>c[k]).map(k=>`<i class="${k}" style="width:${c[k]/t*100}%"></i>`).join('')}</div>`;
 const legend=()=>{const L=lab(S);return `<div class="legend">${[['g','var(--good)'],['b','var(--bad)'],['n0','var(--none)']].filter(([k])=>L[k]).map(([k,c])=>`<span style="--c:${c}">${L[k]}</span>`).join('')}</div>`};
-const item=(s,q,z)=>{const w=why(s);return `<li><b>${hl(s[0],q)}</b>${badge(s)}<span class="m">${hl(s[1],q)}${s[2]?' · ŠSD '+hl(s[2],q):''}${z?' · '+esc(short(z)):''}${s[6]?' · posebna skupina ('+PG[s[6]]+')':''}</span>${w?`<span class="why">${esc(w)}</span>`:''}</li>`};
+const item=(s,q,z)=>{const w=why(s);return `<li><b>${hl(s[0],q)}</b>${badge(s)}<span class="m">${hl(s[1],q)}${s[2]?' · ŠSD '+hl(s[2],q):''}${s[7]?' · osnovan '+esc(s[7]):''}${z?' · '+esc(short(z)):''}${s[6]?' · posebna skupina ('+PG[s[6]]+')':''}</span>${w?`<span class="why">${esc(w)}</span>`:''}</li>`};
 function render(){
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.v));
  $('zs').value=S.z;
