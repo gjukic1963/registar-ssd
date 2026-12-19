@@ -114,6 +114,15 @@ const lab=S=>S.v==='a'?{g:'Ažurirale',b:'Nisu ažurirale',n0:''}:{g:'Zadovoljav
 const stack=(c,t)=>`<div class="stack" role="img" aria-label="${esc(Object.entries(lab(S)).filter(([k,v])=>v).map(([k,v])=>v+' '+c[k]).join(', '))}">${['g','b','n0'].filter(k=>c[k]).map(k=>`<i class="${k}" style="width:${c[k]/t*100}%"></i>`).join('')}</div>`;
 const legend=()=>{const L=lab(S);return `<div class="legend">${[['g','var(--good)'],['b','var(--bad)'],['n0','var(--none)']].filter(([k])=>L[k]).map(([k,c])=>`<span style="--c:${c}">${L[k]}</span>`).join('')}</div>`};
 const item=(s,q,z)=>{const w=why(s);return `<li><b>${hl(s[0],q)}</b>${badge(s)}<span class="m">${hl(s[1],q)}${s[2]?' · ŠSD '+hl(s[2],q):''}${s[7]?' · osnovan '+esc(s[7]):''}${z?' · '+esc(short(z)):''}${s[6]?' · posebna skupina ('+PG[s[6]]+')':''}</span>${w?`<span class="why">${esc(w)}</span>`:''}</li>`};
+const BOOMED=new Set();
+function boom(key){if(BOOMED.has(key)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;BOOMED.add(key);
+const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(c);
+const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,COL=['#d71920','#18794e','#f2b705','#1f6feb','#ffffff'],P=[],R=[];let t0=performance.now();
+for(let i=0;i<7;i++)R.push({x:W*(.15+.7*Math.random()),y:H,vy:-(H*.011+Math.random()*H*.004),ty:H*(.18+.3*Math.random()),d:i*260,c:COL[i%COL.length],done:0});
+(function f(now){const t=now-t0;x.clearRect(0,0,W,H);
+R.forEach(r=>{if(r.done||t<r.d)return;r.y+=r.vy;x.fillStyle=r.c;x.fillRect(r.x-1.5,r.y,3,10);if(r.y<=r.ty){r.done=1;for(let k=0;k<60;k++){const a=Math.PI*2*k/60,v=2+Math.random()*3.5;P.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?'#ffffff':r.c})}}});
+P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}});x.globalAlpha=1;
+if(t<4200)requestAnimationFrame(f);else c.remove()})(t0)}
 function render(){
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.v));
  $('zs').value=S.z;
@@ -142,6 +151,7 @@ function render(){
   <div class="chips" role="group" aria-label="Prikaži"><button type="button" data-f="ne" aria-pressed="${S.f==='ne'}">${nl} (${bad})</button><button type="button" data-f="da" aria-pressed="${S.f==='da'}">${dl} (${c.g})</button><button type="button" data-f="sve" aria-pressed="${S.f==='sve'}">Sve (${T})</button></div>
   ${list.length?`<ul class="sk">${list.map(s=>item(s,q)).join('')}</ul>`:`<div class="empty">${q?'Nema rezultata.':S.f==='ne'?(S.v==='a'?'Sve škole su ažurirale podatke. 👏':'Sve škole imaju akt koji zadovoljava. 👏'):'Nema škola.'}</div>`}
   ${pl.length?`<h2 class="ps">Posebna skupina – umjetničke škole (${ps.length})</h2><p class="psn">Glazbene, plesne i druge umjetničke škole koje još nisu osnovale ŠSD. Vode se u registru, ali ne ulaze u postotak županije. Čim škola osnuje ŠSD i upiše ga u registar, prelazi u glavnu skupinu i ulazi u postotak.</p><ul class="sk psk">${pl.map(s=>item(s,q)).join('')}</ul>`:''}`;
+  if(T&&bad===0)boom(S.v+'|'+S.z);
   $('bk').addEventListener('click',()=>{S.z='';save();render()});
   M.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{S.f=b.dataset.f;save();render()}));
  }
