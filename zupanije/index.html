@@ -50,6 +50,10 @@ ul.sk .why{grid-column:1/-1;font-size:13.5px;line-height:1.4}
 .empty{padding:24px 0;color:var(--mute)}
 mark{background:var(--red);color:#fff;border-radius:2px}
 .back{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--bad);cursor:pointer;padding:8px 0;min-height:40px}
+h2.ps{font:700 20px 'Space Grotesk',sans-serif;margin:28px 0 2px;padding-top:14px;border-top:3px solid var(--ink)}
+.psn{font-size:13.5px;color:var(--mute);margin:0 0 4px}
+.psk{opacity:.85}
+td.pm{color:var(--mute)}
 footer{font-size:13px;color:var(--mute);margin-top:22px;line-height:1.5}
 footer p{margin:4px 0}
 </style></head><body>
@@ -83,6 +87,8 @@ let S={v:'a',z:'',f:'ne'};
 const parse=()=>{const h=new URLSearchParams(location.hash.slice(1));S.v=h.get('v')==='o'?'o':'a';const z=h.get('z');const i=z==null?-1:D.findIndex(x=>fold(short(x.z)).replace(/\s+/g,'-')===z);S.z=i<0?'':String(i);S.f=h.get('f')||'ne'};
 const save=()=>{const h=new URLSearchParams();h.set('v',S.v);if(S.z!=='')h.set('z',fold(short(D[S.z].z)).replace(/\s+/g,'-'));if(S.f!=='ne')h.set('f',S.f);history.replaceState(null,'','#'+h)};
 // klasifikacija škole za aktivni prikaz
+const M0=s=>!s[6];
+const PG={G:'glazbena / plesna / umjetnička',L:'likovna',A:'alternativna / međunarodna'};
 const cls=s=>S.v==='a'?(s[3]?'g':'b'):(s[4]==='D'?'g':s[4]==='N'?'b':'n0');
 const cnt=list=>{const c={g:0,b:0,n0:0};list.forEach(s=>c[cls(s)]++);return c};
 const badge=s=>{
@@ -101,33 +107,35 @@ const why=s=>{
 const lab=S=>S.v==='a'?{g:'Ažurirale',b:'Nisu ažurirale',n0:''}:{g:'Zadovoljava',b:'Ne zadovoljava',n0:'Nema akta'};
 const stack=(c,t)=>`<div class="stack" role="img" aria-label="${esc(Object.entries(lab(S)).filter(([k,v])=>v).map(([k,v])=>v+' '+c[k]).join(', '))}">${['g','b','n0'].filter(k=>c[k]).map(k=>`<i class="${k}" style="width:${c[k]/t*100}%"></i>`).join('')}</div>`;
 const legend=()=>{const L=lab(S);return `<div class="legend">${[['g','var(--good)'],['b','var(--bad)'],['n0','var(--none)']].filter(([k])=>L[k]).map(([k,c])=>`<span style="--c:${c}">${L[k]}</span>`).join('')}</div>`};
-const item=(s,q,z)=>{const w=why(s);return `<li><b>${hl(s[0],q)}</b>${badge(s)}<span class="m">${hl(s[1],q)}${s[2]?' · ŠSD '+hl(s[2],q):''}${z?' · '+esc(short(z)):''}</span>${w?`<span class="why">${esc(w)}</span>`:''}</li>`};
+const item=(s,q,z)=>{const w=why(s);return `<li><b>${hl(s[0],q)}</b>${badge(s)}<span class="m">${hl(s[1],q)}${s[2]?' · ŠSD '+hl(s[2],q):''}${z?' · '+esc(short(z)):''}${s[6]?' · posebna skupina ('+PG[s[6]]+')':''}</span>${w?`<span class="why">${esc(w)}</span>`:''}</li>`};
 function render(){
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.v));
  $('zs').value=S.z;
  const q=fold($('q').value.trim()),L=lab(S),M=$('main');
  if(S.z===''){
-  const all=D.flatMap(x=>x.s),c=cnt(all),T=all.length;
-  let h=`<div class="hero"><div class="big">${S.v==='a'?fmt(c.g):fmt(c.g)}</div><div class="sub">${S.v==='a'?`od ${fmt(T)} škola ažuriralo je podatke u registru (${pc(c.g,T)} %). Nije ažuriralo: ${fmt(c.b)}.`:`od ${fmt(T)} škola ima osnivački akt ŠSD-a koji zadovoljava (${pc(c.g,T)} %). Ne zadovoljava: ${fmt(c.b)}, bez akta: ${fmt(c.n0)}.`}</div></div>${stack(c,T)}${legend()}`;
+  const all=D.flatMap(x=>x.s.filter(M0)),c=cnt(all),T=all.length,P=D.reduce((a,x)=>a+x.s.length,0)-T;
+  let h=`<div class="hero"><div class="big">${S.v==='a'?fmt(c.g):fmt(c.g)}</div><div class="sub">${S.v==='a'?`od ${fmt(T)} škola ažuriralo je podatke u registru (${pc(c.g,T)} %). Nije ažuriralo: ${fmt(c.b)}.`:`od ${fmt(T)} škola ima osnivački akt ŠSD-a koji zadovoljava (${pc(c.g,T)} %). Ne zadovoljava: ${fmt(c.b)}, bez akta: ${fmt(c.n0)}.`} Posebna skupina (${P} umjetničkih škola bez ŠSD-a) nije uključena u postotke.</div></div>${stack(c,T)}${legend()}`;
   if(q){
    const hits=D.flatMap(x=>x.s.filter(s=>fold(s[0]+' '+s[1]+' '+s[2]).includes(q)).map(s=>[s,x.z]));
    h+=hits.length?`<ul class="sk">${hits.slice(0,200).map(([s,z])=>item(s,q,z)).join('')}</ul>`:'<div class="empty">Nema rezultata.</div>';
   }else{
-   h+=`<table><thead><tr><th>Županija</th><th class="bar">Udio</th><th class="r">${L.g}</th><th class="r">${L.b}</th>${S.v==='o'?'<th class="r">Nema akta</th>':''}<th class="r">Ukupno</th></tr></thead><tbody>`+
-   D.map((x,i)=>{const c=cnt(x.s),t=x.s.length;return `<tr class="cz" tabindex="0" data-i="${i}"><td class="zn">${esc(x.z)}</td><td class="bar">${stack(c,t)}</td><td class="r">${c.g}</td><td class="r">${c.b}</td>${S.v==='o'?`<td class="r">${c.n0}</td>`:''}<td class="r">${t}</td></tr>`}).join('')+'</tbody></table><p class="legend">Odaberite županiju za popis škola.</p>';
+   h+=`<table><thead><tr><th>Županija</th><th class="bar">Udio</th><th class="r">${L.g}</th><th class="r">${L.b}</th>${S.v==='o'?'<th class="r">Nema akta</th>':''}<th class="r">Ukupno</th><th class="r" title="Umjetničke škole bez ŠSD-a – ne ulaze u postotak">Posebna sk.</th></tr></thead><tbody>`+
+   D.map((x,i)=>{const m=x.s.filter(M0),c=cnt(m),t=m.length,p=x.s.length-t;return `<tr class="cz" tabindex="0" data-i="${i}"><td class="zn">${esc(x.z)}</td><td class="bar">${stack(c,t)}</td><td class="r">${c.g}</td><td class="r">${c.b}</td>${S.v==='o'?`<td class="r">${c.n0}</td>`:''}<td class="r">${t}</td><td class="r pm">${p||''}</td></tr>`}).join('')+'</tbody></table><p class="legend">Odaberite županiju za popis škola.</p>';
   }
   M.innerHTML=h;
   M.querySelectorAll('tr.cz').forEach(tr=>{const go=()=>{S.z=tr.dataset.i;S.f='ne';save();render();scrollTo(0,0)};tr.addEventListener('click',go);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
  }else{
-  const x=D[S.z],c=cnt(x.s),T=x.s.length,bad=c.b+c.n0;
+  const x=D[S.z],mn=x.s.filter(M0),ps=x.s.filter(s=>s[6]),c=cnt(mn),T=mn.length,bad=c.b+c.n0;
   const F={ne:s=>cls(s)!=='g',da:s=>cls(s)==='g',sve:()=>true};
   if(!F[S.f])S.f='ne';
-  const list=x.s.filter(F[S.f]).filter(s=>!q||fold(s[0]+' '+s[1]+' '+s[2]).includes(q));
+  const qf=s=>!q||fold(s[0]+' '+s[1]+' '+s[2]).includes(q);
+  const list=mn.filter(F[S.f]).filter(qf),pl=ps.filter(qf);
   const nl=S.v==='a'?'Nisu ažurirale':'Ne zadovoljava / nema akta',dl=S.v==='a'?'Ažurirale':'Zadovoljava';
   M.innerHTML=`<button class="back" type="button" id="bk">← Sve županije</button>
   <div class="hero"><div class="big">${pc(c.g,T)} %</div><div class="sub"><b style="color:var(--ink)">${esc(x.z)}</b>: ${S.v==='a'?`${c.g} od ${T} škola ažuriralo je podatke, ${c.b} nije.`:`${c.g} od ${T} škola ima akt koji zadovoljava; ${c.b} ne zadovoljava, ${c.n0} bez akta.`}</div></div>${stack(c,T)}${legend()}
   <div class="chips" role="group" aria-label="Prikaži"><button type="button" data-f="ne" aria-pressed="${S.f==='ne'}">${nl} (${bad})</button><button type="button" data-f="da" aria-pressed="${S.f==='da'}">${dl} (${c.g})</button><button type="button" data-f="sve" aria-pressed="${S.f==='sve'}">Sve (${T})</button></div>
-  ${list.length?`<ul class="sk">${list.map(s=>item(s,q)).join('')}</ul>`:`<div class="empty">${q?'Nema rezultata.':S.f==='ne'?(S.v==='a'?'Sve škole su ažurirale podatke. 👏':'Sve škole imaju akt koji zadovoljava. 👏'):'Nema škola.'}</div>`}`;
+  ${list.length?`<ul class="sk">${list.map(s=>item(s,q)).join('')}</ul>`:`<div class="empty">${q?'Nema rezultata.':S.f==='ne'?(S.v==='a'?'Sve škole su ažurirale podatke. 👏':'Sve škole imaju akt koji zadovoljava. 👏'):'Nema škola.'}</div>`}
+  ${pl.length?`<h2 class="ps">Posebna skupina – umjetničke škole (${ps.length})</h2><p class="psn">Glazbene, plesne i druge umjetničke škole koje još nisu osnovale ŠSD. Vode se u registru, ali ne ulaze u postotak županije. Čim škola osnuje ŠSD i upiše ga u registar, prelazi u glavnu skupinu i ulazi u postotak.</p><ul class="sk psk">${pl.map(s=>item(s,q)).join('')}</ul>`:''}`;
   $('bk').addEventListener('click',()=>{S.z='';save();render()});
   M.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{S.f=b.dataset.f;save();render()}));
  }
