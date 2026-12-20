@@ -174,17 +174,19 @@ const px=X(best[0]),py=Y(best[1]);cx.setAttribute('x1',px);cx.setAttribute('x2',
 tt.style.display='block';tt.style.left=(px/k)+'px';tt.style.top=(py/k)+'px';tt.textContent=`${DT(best[0])} · ${best[2]}: ${best[1]} škola`};
 s.addEventListener('pointermove',mv);s.addEventListener('pointerleave',()=>{tt.style.display='none';cx.style.display='none';cp.style.display='none'})}
 
-let CEL='';const BOOMED=new Set();
+let CEL='',LASTZ;const BOOMED=new Set();
 function boom(key){if(BOOMED.has(key)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;BOOMED.add(key);
-const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(c);
-const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,COL=['#d71920','#18794e','#f2b705','#1f6feb','#ffffff'],P=[],RK=[];let t0=performance.now();
+const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');const fr=window!==window.parent;let HH=innerHeight,top=0;
+if(fr){HH=Math.min(innerHeight,800);const a=document.querySelector('.slavi')||document.querySelector('.tiles');top=a?Math.max(0,a.getBoundingClientRect().top+scrollY-HH/2):0}
+c.style.cssText=(fr?'position:absolute;left:0;top:'+top+'px;width:100%;height:'+HH+'px':'position:fixed;inset:0;width:100%;height:100%')+';pointer-events:none;z-index:50';document.body.appendChild(c);
+const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=HH,COL=['#d71920','#18794e','#f2b705','#1f6feb','#ffffff'],P=[],RK=[];let t0=performance.now();
 for(let i=0;i<7;i++)RK.push({x:W*(.15+.7*Math.random()),y:H,vy:-(H*.011+Math.random()*H*.004),ty:H*(.18+.3*Math.random()),d:i*260,c:COL[i%COL.length],done:0});
 (function f(now){const t=now-t0;x.clearRect(0,0,W,H);
 RK.forEach(r=>{if(r.done||t<r.d)return;r.y+=r.vy;x.fillStyle=r.c;x.fillRect(r.x-1.5,r.y,3,10);if(r.y<=r.ty){r.done=1;for(let k=0;k<60;k++){const a=Math.PI*2*k/60,v=2+Math.random()*3.5;P.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?'#ffffff':r.c})}}});
 P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}});x.globalAlpha=1;
 if(t<4200)requestAnimationFrame(f);else c.remove()})(t0)}
-function R(){CEL='';const o=document.getElementById('out');o.innerHTML=S.q.trim().length>1?search(S.q.trim()):S.z!==''?county(+S.z):overview();hook();post();if(CEL)boom(CEL)}
-function post(){try{parent.postMessage({registarSSD:document.documentElement.scrollHeight},'*')}catch(e){}}
+function R(){CEL='';const o=document.getElementById('out');o.innerHTML=S.q.trim().length>1?search(S.q.trim()):S.z!==''?county(+S.z):overview();hook();post();if(CEL)boom(CEL);if(window!==window.parent&&LASTZ!==undefined&&LASTZ!==S.z){try{parent.postMessage({registarSSDvrh:1},'*')}catch(e){}}LASTZ=S.z}
+function post(){try{parent.postMessage({registarSSD:Math.ceil(document.body.getBoundingClientRect().height)+2},'*')}catch(e){}}
 function init(d){J=d;document.getElementById('upd').textContent='Stanje: '+J.upd;
 const zs=document.getElementById('zs');zs.innerHTML='<option value="">Sve županije – pregled</option>'+J.D.map((d,i)=>`<option value="${i}">${E(d.z)}</option>`).join('');
 const m=location.hash.match(/z=([^&]+)/);if(m){const k=decodeURIComponent(m[1]);const i=J.D.findIndex(d=>N(d.z).startsWith(N(k).replace(/-/g,' ')));if(i>=0){S.z=String(i);zs.value=S.z}}
@@ -197,7 +199,7 @@ out.addEventListener('click',e=>{const tr=e.target.closest('tr.cz'),b=e.target.c
 if(tr){S.z=tr.dataset.i;zs.value=S.z;S.f='sve';hash();R();scrollTo(0,0)}
 else if(b){S.f=b.dataset.f;R()}else if(e.target.closest('[data-back]')){S.z='';zs.value='';hash();R()}});
 out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.cz'))e.target.click()});
-addEventListener('resize',post);document.querySelectorAll('a[href="#upute"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('upute').open=true}));R()}
+addEventListener('resize',post);if(window.ResizeObserver)new ResizeObserver(()=>post()).observe(document.body);document.querySelectorAll('a[href="#upute"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('upute').open=true}));R()}
 function hash(){try{history.replaceState(null,'',S.z!==''?'#z='+N(J.D[+S.z].z).replace(' zupanija','').replace(/ /g,'-'):location.pathname)}catch(e){}}
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(init).catch(()=>document.getElementById('out').innerHTML='<p class="empty">Podaci se trenutačno ne mogu učitati.</p>');
 </script></body></html>
