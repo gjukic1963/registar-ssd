@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%23d71920%27/%3E%3Ctext x=%2732%27 y=%2748%27 font-family=%27Arial,Helvetica,sans-serif%27 font-size=%2746%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3ER%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registar školskih sportskih društava u Republici Hrvatskoj</title>
+<meta name="description" content="Javni registar školskih sportskih društava (ŠSD) Hrvatskog školskog sportskog saveza: stanje upisa, ažuriranja i osnivačkih akata po županijama i školama.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0f);--ink:light-dark(#111,#eee);--mute:light-dark(#5a5d61,#a7aaae);--line:light-dark(#d4d6d9,#2b2c2f);--card:light-dark(#f2f3f4,#18191b);
+--red:#d71920;--bad:light-dark(#b3141a,#ff6a70);--badbg:light-dark(#fde8e8,#2c1415);--good:light-dark(#18794e,#3fb67a);--goodbg:light-dark(#e6f4ec,#14271d);--warn:light-dark(#8a5a00,#e6b450);--warnbg:light-dark(#fdf3dc,#2a2210)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 40px}
+header{max-width:1200px;margin:0 auto;padding:0 16px}
+.top{background:var(--red);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:18px clamp(14px,3vw,28px) 18px;border-radius:0 0 10px 10px;border-bottom:6px solid #111}
+.top .hs{height:clamp(44px,8vw,62px);width:auto;display:block}
+.mt{margin-left:auto;background:#fff;border-radius:8px;padding:6px 10px;display:block;line-height:0}
+.mt img{height:clamp(34px,5vw,44px);width:auto}
+@media(max-width:700px){.mt{margin-left:0}}
+.ttl{flex:1 1 300px}
+h1{font:700 clamp(22px,4.4vw,32px)/1.12 'Space Grotesk',sans-serif;margin:0 0 6px;text-wrap:balance}
+.upd{display:inline-block;background:#111;color:#fff;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:6px}
+.intro{color:var(--mute);font-size:15px;max-width:75ch;margin:16px 0 4px}
+.ctl{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media(max-width:640px){.ctl{grid-template-columns:1fr}}
+select,input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
+select:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
+h2{font:700 22px/1.2 'Space Grotesk',sans-serif;margin:24px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0 6px}
+.tile{background:var(--card);border-radius:12px;padding:14px 16px}
+.tile .k{font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.tile .v{font:700 clamp(34px,7vw,44px)/1.05 'Space Grotesk',sans-serif;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:14px;color:var(--mute)}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--good);border-radius:4px}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;font-weight:600;padding:6px 6px;border-bottom:1.5px solid var(--line);vertical-align:bottom}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th.r,td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.cz{cursor:pointer}tr.cz:hover td{background:var(--card)}
+tr.cz:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+td.zn{font-weight:600}
+.pc{display:grid;grid-template-columns:58px minmax(40px,1fr);align-items:center;gap:8px}
+.pc b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+.pc .meter{margin:0;height:7px}
+tfoot td{font-weight:600;border-top:1.5px solid var(--line)}
+@media(max-width:760px){.pc{grid-template-columns:1fr}.pc .meter{display:none}.pc b{text-align:left}th.hm,td.hm{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.chips button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,button.back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.back{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:14px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px 190px;gap:10px;padding:8px 4px;border-bottom:1.5px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+ul.sk{list-style:none;margin:0;padding:0}
+ul.sk li{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px 190px;gap:6px 10px;padding:11px 4px;border-bottom:1px solid var(--line);align-items:start}
+ul.sk b{font-weight:600;font-size:15px;line-height:1.35;display:block}
+ul.sk .m{font-size:13px;color:var(--mute)}
+.lab{display:none;font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.st{display:inline-flex;align-items:center;gap:5px;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.st svg{width:14px;height:14px;flex:none}
+.st.ok{background:var(--goodbg);color:var(--good)}
+.st.no{background:var(--badbg);color:var(--bad)}
+.ob{display:block;font-size:12.5px;color:var(--warn);margin-top:4px;line-height:1.35}
+@media(max-width:820px){.hd{display:none}ul.sk li{grid-template-columns:1fr 1fr 1fr}ul.sk li>div:first-child{grid-column:1/-1}.lab{display:block;margin-bottom:2px}}
+@media(max-width:480px){ul.sk li{grid-template-columns:1fr;gap:4px}ul.sk li>div+div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px}ul.sk li>div+div .lab{margin:0}ul.sk .ob{flex-basis:100%;text-align:right;margin-top:0}}
+.pos{margin-top:30px;padding:14px 16px;border-radius:12px;background:var(--card)}
+.pos h3{font:700 17px/1.3 'Space Grotesk',sans-serif;margin:0 0 4px}
+.pos p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.pos ul{margin:0;padding-left:18px;font-size:14px;columns:2 300px}
+.note{font-size:13.5px;color:var(--mute);margin:26px 0 0;border-top:1px solid var(--line);padding-top:12px;max-width:90ch}
+.empty{padding:22px 4px;color:var(--mute)}
+.up{margin:14px 0 4px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.up>summary{cursor:pointer;list-style:none;padding:14px 16px;font:700 17px/1.3 'Space Grotesk',sans-serif;display:flex;align-items:center;gap:10px}
+.up>summary::-webkit-details-marker{display:none}
+.up>summary::before{content:'+';display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 18px/1 Inter,sans-serif;flex:none}
+.up[open]>summary::before{content:'–'}
+.up>summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:12px}
+.upb{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.upb section{background:var(--bg);border-radius:10px;padding:12px 14px}
+.upb h3{font:700 16px/1.3 'Space Grotesk',sans-serif;margin:0 0 6px}
+.upb p,.upb li{font-size:14.5px;line-height:1.5}.upb p{margin:0 0 8px}.upb ol{margin:0;padding-left:20px}.upb li{margin:3px 0}
+.lk{border:2px dashed var(--red);border-radius:10px;padding:12px;margin-top:8px;display:grid;gap:8px}
+.lk b{font-size:14.5px}
+.lk a.btn,.zb a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font:600 15px Inter,sans-serif;text-decoration:none}
+.lk a.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.lk a.btn:focus-visible,.zb a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.zb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;border:2px dashed var(--red);border-radius:12px;padding:12px 14px;margin:14px 0 4px}
+.lk a.btn[aria-disabled=true],.zb a.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.pv{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;min-height:32px}
+.pv input{width:20px;height:20px;min-height:0;accent-color:var(--red);flex:none}
+.nt{font-size:12.5px;color:var(--mute);line-height:1.35}
+.zl{display:grid;gap:8px;max-width:520px}
+.zb .em{font-size:14.5px}.zb .em a{color:var(--ink);font-weight:600}
+.ch{margin:8px 0 0;position:relative}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ch .ax{font:12px Inter,sans-serif;fill:var(--mute)}
+.ch .gl{stroke:var(--line);stroke-width:1}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--mute);margin-top:4px}
+.lg span::before{content:'';display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px;background:var(--c)}
+.tt{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:600 13px/1.35 Inter,sans-serif;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.note a{color:inherit}
+
+.slavi{margin:18px 0;padding:18px 20px;border-radius:12px;background:#e6f4ec;color:#18794e;font:700 18px Inter,sans-serif;text-align:center}
+</style></head><body>
+<header><div class="top"><img class="hs" src="logo_bijeli.webp" alt="Hrvatski školski sportski savez – 20 godina"><div class="ttl"><h1>Registar školskih sportskih društava u Republici Hrvatskoj</h1><span class="upd" id="upd">Stanje: …</span></div><span class="mt"><img src="logo_mints.webp" alt="Republika Hrvatska – Ministarstvo turizma i sporta"></span></div></header>
+<main class="wrap">
+<p class="intro">Pregled registra školskih sportskih društava (ŠSD) Hrvatskog školskog sportskog saveza: je li škola upisana i ažurirana u pojedinoj školskoj godini te je li dostavljen valjan akt o osnivanju ŠSD-a.</p>
+<details class="up" id="upute"><summary>Upute za škole: kako upisati i ažurirati ŠSD u registru</summary><div class="upb">
+<section><h3>1. Preduvjet: profesor TZK u Portalu</h3><p>Podatke o ŠSD-u unosi i ažurira profesor TZK kojeg je škola zadužila za vođenje ŠSD-a. Da bi to mogao, mora biti upisan u sustav Portala školskog sporta. Tek tada dobiva pristupne podatke i ovlasti za školu u kojoj radi.</p><p>Svoje podatke u Portal ostavlja profesor koji prvi put preuzima ulogu profesora TZK u školi i profesor koji je prešao iz druge škole. Unos je potreban samo pri prvom kontaktu sa sustavom i pri prelasku u drugu školu.</p>
+<div class="lk"><b>Ovdje preuzmite link za ostavljanje podataka</b><select id="lz" aria-label="Odaberite županiju"></select><label class="pv"><input type="checkbox" class="potv" id="lc"> Učitelj/profesor sam TZK u školi u ovoj županiji</label><a class="btn" id="lb" href="#" target="_blank" rel="noopener" aria-disabled="true">Otvori obrazac za moju županiju ↗</a><small class="nt">Prijavu odobrava tajnik županijskog saveza. Obrazac je namijenjen isključivo učiteljima i profesorima TZK.</small></div></section>
+<section><h3>2. Kada se ažurira</h3><p>Godišnje ažuriranje provodi se u <b>drugoj polovici rujna</b> i treba ga završiti <b>u dva tjedna</b>.</p><p>U tom razdoblju pri svakom ulasku u Portal pojavljuje se skočni prozor s obavijesti o godišnjem ažuriranju.</p><p>Nakon isteka roka školama koje nisu ažurirale podatke <b>cijeli sadržaj Portala ostaje zaključan</b>, osim dijela za pristup Registru ŠSD-a.</p></section>
+<section><h3>3. Prvi (inicijalni) unos</h3><ol><li>Upišite broj učenika upisanih u školu.</li><li>Upišite podatke o ravnatelju, ako ih nema u sučelju.</li><li>Upišite naziv ŠSD-a, ako ga nema u sučelju.</li><li>Datum osnutka ŠSD-a odaberite u kalendaru u sučelju. Ne upisuje se tipkovnicom.</li><li>Voditelja ŠSD-a odaberite iz padajućeg izbornika.</li><li>Ako osobe nema u izborniku, upišite OIB voditelja. Tada se otvara dio za unos imena i prezimena, broja mobitela i e-maila. Tako se dodaje voditelj koji nije profesor TZK: on ulazi u Portal kao suradnik i može pristupati samo Registru ŠSD-a, a ne ostalim sadržajima Portala.</li><li>Učitajte osnivački akt ŠSD-a: Odluku o osnivanju ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD, s datumom i potpisom.</li><li>Spremite podatke gumbom POHRANI.</li></ol></section>
+<section><h3>4. Godišnje ažuriranje (svake godine u rujnu)</h3><ol><li>Prijavite se u Portal i lijevo odaberite <b>Registar</b>.</li><li>Upišite broj učenika upisanih u školu u ovoj školskoj godini.</li><li>Provjerite ostale podatke. Ako se voditelj promijenio, odaberite novog iz padajućeg izbornika.</li><li>Ako se promijenio naziv ŠSD-a, upišite novi naziv i učitajte dokument koji to potvrđuje.</li><li>Spremite gumbom POHRANI.</li></ol></section>
+</div></details>
+<div class="ctl"><select id="zs" aria-label="Županija"></select><input id="q" type="search" placeholder="Traži školu, mjesto ili ŠSD…" aria-label="Traži školu, mjesto ili ŠSD"></div>
+<div id="out" aria-live="polite"></div>
+<p class="note">Upis 2025./2026. znači da je škola u toj godini upisala ŠSD u registar (prvo ažuriranje). Ažuriranje 2026./2027. znači da je škola ove godine potvrdila podatke i upisala broj učenika. Osnivački akt je u redu kad je dostavljena Odluka o osnivanju ŠSD-a ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD. Kod obavijesti je naveden samo datum kad je škola e-mailom obaviještena da treba ažurirati podatke ili dostaviti akt. Kako upisati i ažurirati podatke, pročitajte u <a href="#upute">uputama za škole</a>. Glazbene, plesne i umjetničke škole bez ŠSD-a prikazane su zasebno i ne ulaze u postotke; čim upišu ŠSD, ulaze u redovni obračun.</p>
+</main>
+<script>
+const CK='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--goodbg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AL='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.3v4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1.1" fill="currentColor"/></svg>';
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+const P=(a,b)=>b?Math.round(a*1000/b)/10:0;
+const F=x=>x.toLocaleString('hr-HR',{maximumFractionDigits:1});
+let J,S={z:'',q:'',f:'sve'};
+function stat(list){const m=list.filter(s=>!s[7]);return{n:m.length,u1:m.filter(s=>s[3]).length,u2:m.filter(s=>s[4]).length,a:m.filter(s=>s[5]).length,ob:m.filter(s=>!s[5]&&s[6]).length,pg:list.length-m.length}}
+const allS=()=>J.D.flatMap(d=>d.s.map(s=>[...s.slice(0,9),...Array(9-Math.min(9,s.length)).fill(''),d.z,s[9]||'']));
+function tile(k,v,s,p){return `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div>${p!=null?`<div class="meter"><i style="width:${p}%"></i></div>`:''}</div>`}
+function tiles(t,where){return `<div class="tiles">${tile('Škole u registru',t.n.toLocaleString('hr-HR'),where+(t.pg?` · još ${t.pg} izvan obračuna`:''))}
+${tile('Upisano 2025./2026.',F(P(t.u1,t.n))+' %',`${t.u1} od ${t.n} škola`,P(t.u1,t.n))}
+${tile('Ažurirano 2026./2027.',F(P(t.u2,t.n))+' %',`${t.u2} od ${t.n} škola`,P(t.u2,t.n))}
+${tile('Osnivački akt u redu',F(P(t.a,t.n))+' %',`${t.a} od ${t.n} škola`,P(t.a,t.n))}</div>`}
+const pc=(a,n)=>`<div class="pc"><b>${F(P(a,n))} %</b><div class="meter"><i style="width:${P(a,n)}%"></i></div></div>`;
+function overview(){const t=stat(allS());let h=tiles(t,'cijela Hrvatska');
+h+=`<h2>Po županijama</h2><table><thead><tr><th>Županija</th><th class="r hm">Škola</th><th>Upis 2025./26.</th><th>Ažur. 2026./27.</th><th>Osnivački akt</th></tr></thead><tbody>`;
+J.D.forEach((d,i)=>{const c=stat(d.s);h+=`<tr class="cz" tabindex="0" data-i="${i}"><td class="zn">${E(d.z.replace(' županija',''))}</td><td class="r hm">${c.n}</td><td>${pc(c.u1,c.n)}</td><td>${pc(c.u2,c.n)}</td><td>${pc(c.a,c.n)}</td></tr>`});
+h+=`</tbody><tfoot><tr><td>Hrvatska</td><td class="r hm">${t.n}</td><td>${pc(t.u1,t.n)}</td><td>${pc(t.u2,t.n)}</td><td>${pc(t.a,t.n)}</td></tr></tfoot></table>`;return h}
+const st=(ok,txt)=>ok?`<span class="st ok">${CK}OK</span>`:`<span class="st no">${AL}${txt}</span>`;
+function row(s,showZ){const ob=!s[5]&&s[6]?`<span class="ob">Obavijest o dostavi poslana: ${E(s[6].split(',').map(x=>x.trim().replace(/\.?$/,'.')).join(', '))}</span>`:'';
+return `<li><div><b>${E(s[0])}</b><span class="m">${E(s[1])}${showZ?' · '+E(s[9].replace(' županija','')):''} · ${s[2]?'ŠSD „'+E(s[2])+'”':'ŠSD nije upisan'}${s[10]?' · osnovan '+E(s[10]):''}</span></div>
+<div><span class="lab">Upis 2025./2026.</span>${st(s[3],'potrebno ažurirati')}</div>
+<div><span class="lab">Ažuriranje 2026./2027.</span>${st(s[4],'potrebno ažurirati')}${!s[4]&&s[8]?`<span class="ob">Obavijest o ažuriranju poslana: ${E(s[8].split(',').map(x=>x.trim().replace(/\.?$/,'.')).join(', '))}</span>`:''}</div>
+<div><span class="lab">Osnivački akt</span>${st(s[5],'potrebno dostaviti')}${ob}</div></li>`}
+const HD='<div class="hd" aria-hidden="true"><span>Škola</span><span>Upis 2025./26.</span><span>Ažur. 2026./27.</span><span>Osnivački akt</span></div>';
+const FL={sve:()=>1,az:s=>!s[3]||!s[4],akt:s=>!s[5],ok:s=>s[3]&&s[4]&&s[5]};
+function chips(list){const c=k=>list.filter(FL[k]).length;return `<div class="chips" role="group" aria-label="Filtar">${[['sve','Sve'],['ok','Sve u redu'],['az','Potrebno ažurirati'],['akt','Potrebno dostaviti akt']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${l} (${c(k)})</button>`).join('')}</div>`}
+function county(i){const d=J.D[i],m=d.s.filter(s=>!s[7]).map(s=>[...s.slice(0,9),...Array(9-Math.min(9,s.length)).fill(''),d.z,s[9]||'']),pg=d.s.filter(s=>s[7]);const t=stat(d.s);
+let h=`<button class="back" data-back>← Sve županije</button><h2>${E(d.z)}</h2>`+tiles(t,'u županiji');
+if(d.l||(d.m&&d.m.length))h+=`<div class="zb">${d.l?`<div class="zl"><label class="pv"><input type="checkbox" class="potv"> Učitelj/profesor sam TZK u školi u ovoj županiji</label><a class="btn" href="#" data-l="${E(d.l)}" aria-disabled="true" target="_blank" rel="noopener">Ovdje preuzmite link za ostavljanje podataka ↗</a><small class="nt">Prijavu odobrava tajnik županijskog saveza. Obrazac je namijenjen isključivo učiteljima i profesorima TZK.</small></div>`:''}${d.m&&d.m.length?`<span class="em">E-mail županijskog saveza: ${d.m.map(m=>`<a href="mailto:${E(m)}">${E(m)}</a>`).join(', ')}</span>`:''}</div>`;
+if(t.ob)h+=`<p class="s" style="color:var(--mute);font-size:14px;margin:4px 0 0">Obavijest o dostavi osnivačkog akta dobilo je ${t.ob} škola bez valjanog akta.</p>`;
+h+=chips(m);const L=m.filter(FL[S.f]);const cel=!L.length&&(S.f==='az'||S.f==='akt')&&m.length;if(cel)CEL=i+'|'+S.f;
+h+=cel?'<p class="slavi">🎉 Fantastično, za ovaj filtar nema nijedne škole koju možemo pokazati, slavimo!!</p>':HD+(L.length?`<ul class="sk">${L.map(s=>row(s,0)).join('')}</ul>`:'<p class="empty">Nema škola za ovaj filtar.</p>');
+if(pg.length)h+=`<div class="pos"><h3>Izvan obračuna (${pg.length})</h3><p>Glazbene, plesne i umjetničke škole koje još nemaju ŠSD. Prikazane su radi cjelovitosti i ne ulaze u postotke.</p><ul>${pg.map(s=>`<li>${E(s[0])}, ${E(s[1])}</li>`).join('')}</ul></div>`;return h}
+function search(q){const n=N(q),L=allS().filter(s=>N(s[0]+' '+s[1]+' '+s[2]).includes(n)&&(!S.z||s[9]===J.D[+S.z].z));
+return `<h2>Rezultati pretrage (${L.length})</h2>`+(L.length?HD+`<ul class="sk">${L.slice(0,300).map(s=>row(s,!S.z)).join('')}</ul>`+(L.length>300?'<p class="empty">Prikazano prvih 300 – suzite pretragu.</p>':''):'<p class="empty">Nema škole koja odgovara upitu.</p>')}
+
+const MJ=['sij','velj','ožu','tra','svi','lip','srp','kol','ruj','lis','stu','pro'];
+const DT=s=>{const[y,m,d]=s.split('-');return `${+d}.${+m}.${y}.`};
+function chart(){if(!J.T)return'';const W=1000,H=300,L=48,Rr=16,Tp=14,B=34,a=J.T.a,b=J.T.b,N=J.N||1350;
+const t=s=>Date.parse(s),x0=t(a[0][0]),x1=t(b[b.length-1][0]);const X=s=>L+(t(s)-x0)/(x1-x0)*(W-L-Rr),Y=v=>Tp+(1-v/1400)*(H-Tp-B);
+let g='';[0,350,700,1050,1400].forEach(v=>g+=`<line class="gl" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString('hr-HR')}</text>`);
+let d=new Date(x0);d.setDate(1);d.setMonth(d.getMonth()+1);while(d.getTime()<=x1){const s=d.toISOString().slice(0,10),m=d.getMonth();g+=`<text class="ax" x="${X(s)}" y="${H-12}" text-anchor="middle">${MJ[m]}${m===0||m===8?' '+String(d.getFullYear()).slice(2)+'.':''}</text>`;d.setMonth(d.getMonth()+2)}
+const pth=s=>s.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+const la=a[a.length-1],lb=b[b.length-1];
+g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(N)}" y2="${Y(N)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text class="ax" x="${L+6}" y="${Y(N)-6}">sve škole (${N.toLocaleString('hr-HR')})</text>`;
+g+=`<path d="${pth(a)}" fill="none" stroke="var(--c1)" stroke-width="2.5" stroke-linejoin="round"/><path d="${pth(b)}" fill="none" stroke="var(--c2)" stroke-width="2.5" stroke-linejoin="round"/>`;
+g+=`<circle cx="${X(lb[0])}" cy="${Y(lb[1])}" r="4.5" fill="var(--c2)" stroke="var(--bg)" stroke-width="2"/>`;
+g+=`<line id="cx" y1="${Tp}" y2="${H-B}" stroke="var(--mute)" stroke-width="1" style="display:none"/><circle id="cp" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2" style="display:none"/><rect id="hz" x="${L}" y="0" width="${W-L-Rr}" height="${H}" fill="transparent"/>`;
+return `<h2>Kretanje upisa i ažuriranja</h2><div class="ch" style="--c1:light-dark(#2563c9,#6b9cf0);--c2:light-dark(#18794e,#3fb67a)"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Broj škola koje su upisale ili ažurirale ŠSD, od listopada 2025. do danas">${g}</svg><div class="tt" id="tt"></div></div><div class="lg"><span style="--c:light-dark(#2563c9,#6b9cf0)">Upis 2025./2026. (do ${DT(la[0])}: ${la[1]} škola)</span><span style="--c:light-dark(#18794e,#3fb67a)">Ažuriranje 2026./2027. (${DT(lb[0])}: ${lb[1]} škola)</span></div>`}
+function hook(){const s=document.querySelector('.ch svg');if(!s)return;const P=[...J.T.a.map(p=>[...p,'Upis 2025./26.']),...J.T.b.map(p=>[...p,'Ažuriranje 2026./27.'])];
+const W=1000,H=300,L=48,Rr=16,Tp=14,B=34,t=q=>Date.parse(q),x0=t(J.T.a[0][0]),x1=t(J.T.b[J.T.b.length-1][0]);const X=q=>L+(t(q)-x0)/(x1-x0)*(W-L-Rr),Y=v=>Tp+(1-v/1400)*(H-Tp-B);
+const tt=document.getElementById('tt'),cx=s.querySelector('#cx'),cp=s.querySelector('#cp');
+const mv=e=>{const r=s.getBoundingClientRect(),k=W/r.width,mx=(e.clientX-r.left)*k;let best=P[0],bd=1e9;P.forEach(p=>{const dd=Math.abs(X(p[0])-mx);if(dd<bd){bd=dd;best=p}});
+const px=X(best[0]),py=Y(best[1]);cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.style.display='';cp.setAttribute('cx',px);cp.setAttribute('cy',py);cp.style.display='';
+tt.style.display='block';tt.style.left=(px/k)+'px';tt.style.top=(py/k)+'px';tt.textContent=`${DT(best[0])} · ${best[2]}: ${best[1]} škola`};
+s.addEventListener('pointermove',mv);s.addEventListener('pointerleave',()=>{tt.style.display='none';cx.style.display='none';cp.style.display='none'})}
+
+let CEL='';const BOOMED=new Set();
+function boom(key){if(BOOMED.has(key)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;BOOMED.add(key);
+const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(c);
+const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,COL=['#d71920','#18794e','#f2b705','#1f6feb','#ffffff'],P=[],RK=[];let t0=performance.now();
+for(let i=0;i<7;i++)RK.push({x:W*(.15+.7*Math.random()),y:H,vy:-(H*.011+Math.random()*H*.004),ty:H*(.18+.3*Math.random()),d:i*260,c:COL[i%COL.length],done:0});
+(function f(now){const t=now-t0;x.clearRect(0,0,W,H);
+RK.forEach(r=>{if(r.done||t<r.d)return;r.y+=r.vy;x.fillStyle=r.c;x.fillRect(r.x-1.5,r.y,3,10);if(r.y<=r.ty){r.done=1;for(let k=0;k<60;k++){const a=Math.PI*2*k/60,v=2+Math.random()*3.5;P.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?'#ffffff':r.c})}}});
+P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}});x.globalAlpha=1;
+if(t<4200)requestAnimationFrame(f);else c.remove()})(t0)}
+function R(){CEL='';const o=document.getElementById('out');o.innerHTML=S.q.trim().length>1?search(S.q.trim()):S.z!==''?county(+S.z):overview();hook();post();if(CEL)boom(CEL)}
+function post(){try{parent.postMessage({registarSSD:document.documentElement.scrollHeight},'*')}catch(e){}}
+function init(d){J=d;document.getElementById('upd').textContent='Stanje: '+J.upd;
+const zs=document.getElementById('zs');zs.innerHTML='<option value="">Sve županije – pregled</option>'+J.D.map((d,i)=>`<option value="${i}">${E(d.z)}</option>`).join('');
+const m=location.hash.match(/z=([^&]+)/);if(m){const k=decodeURIComponent(m[1]);const i=J.D.findIndex(d=>N(d.z).startsWith(N(k).replace(/-/g,' ')));if(i>=0){S.z=String(i);zs.value=S.z}}
+const lz=document.getElementById('lz'),lb=document.getElementById('lb');lz.innerHTML='<option value="">Odaberite županiju…</option>'+J.D.map((d,i)=>`<option value="${i}">${E(d.z)}</option>`).join('');const lc=document.getElementById('lc');const upd1=()=>{const d=J.D[+lz.value];if(lz.value!==''&&d.l&&lc.checked){lb.href=d.l;lb.removeAttribute('aria-disabled')}else{lb.href='#';lb.setAttribute('aria-disabled','true')}};lz.onchange=upd1;lc.onchange=upd1;
+document.addEventListener('change',e=>{if(!e.target.matches('.zb .potv'))return;const b=e.target.closest('.zb').querySelector('a.btn');if(e.target.checked){b.href=b.dataset.l;b.removeAttribute('aria-disabled')}else{b.href='#';b.setAttribute('aria-disabled','true')}});
+zs.onchange=()=>{S.z=zs.value;S.f='sve';hash();R();scrollTo(0,0)};
+document.getElementById('q').oninput=e=>{S.q=e.target.value;R()};
+const out=document.getElementById('out');
+out.addEventListener('click',e=>{const tr=e.target.closest('tr.cz'),b=e.target.closest('[data-f]');
+if(tr){S.z=tr.dataset.i;zs.value=S.z;S.f='sve';hash();R();scrollTo(0,0)}
+else if(b){S.f=b.dataset.f;R()}else if(e.target.closest('[data-back]')){S.z='';zs.value='';hash();R()}});
+out.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.cz'))e.target.click()});
+addEventListener('resize',post);document.querySelectorAll('a[href="#upute"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('upute').open=true}));R()}
+function hash(){try{history.replaceState(null,'',S.z!==''?'#z='+N(J.D[+S.z].z).replace(' zupanija','').replace(/ /g,'-'):location.pathname)}catch(e){}}
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(init).catch(()=>document.getElementById('out').innerHTML='<p class="empty">Podaci se trenutačno ne mogu učitati.</p>');
+</script></body></html>
