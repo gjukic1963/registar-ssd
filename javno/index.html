@@ -38,11 +38,14 @@ th.r,td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.cz{cursor:pointer}tr.cz:hover td{background:var(--card)}
 tr.cz:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 td.zn{font-weight:600}
-.pc{display:grid;grid-template-columns:58px minmax(40px,1fr);align-items:center;gap:8px}
+.pc{display:grid;grid-template-columns:58px minmax(40px,1fr) 52px;align-items:center;gap:8px}
+.pc .nj{font-size:12.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .nj{color:var(--ink);font-weight:600;white-space:nowrap}
+.pc .nj b{color:var(--ink);font-weight:700}
 .pc b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
 .pc .meter{margin:0;height:7px}
 tfoot td{font-weight:600;border-top:1.5px solid var(--line)}
-@media(max-width:760px){.pc{grid-template-columns:1fr}.pc .meter{display:none}.pc b{text-align:left}th.hm,td.hm{display:none}}
+@media(max-width:760px){.pc{grid-template-columns:1fr;gap:2px}.pc .meter{display:none}.pc b{text-align:left}th.hm,td.hm{display:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
 .chips button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -126,10 +129,10 @@ function stat(list){const m=list.filter(s=>!s[7]);return{n:m.length,u1:m.filter(
 const allS=()=>J.D.flatMap(d=>d.s.map(s=>[...s.slice(0,9),...Array(9-Math.min(9,s.length)).fill(''),d.z,s[9]||'']));
 function tile(k,v,s,p){return `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div>${p!=null?`<div class="meter"><i style="width:${p}%"></i></div>`:''}</div>`}
 function tiles(t,where){return `<div class="tiles">${tile('Škole u registru',t.n.toLocaleString('hr-HR'),where+(t.pg?` · još ${t.pg} izvan obračuna`:''))}
-${tile('Upisano 2025./2026.',F(P(t.u1,t.n))+' %',`${t.u1} od ${t.n} škola`,P(t.u1,t.n))}
-${tile('Ažurirano 2026./2027.',F(P(t.u2,t.n))+' %',`${t.u2} od ${t.n} škola`,P(t.u2,t.n))}
-${tile('Osnivački akt u redu',F(P(t.a,t.n))+' %',`${t.a} od ${t.n} škola`,P(t.a,t.n))}</div>`}
-const pc=(a,n)=>`<div class="pc"><b>${F(P(a,n))} %</b><div class="meter"><i style="width:${P(a,n)}%"></i></div></div>`;
+${tile('Upisano 2025./2026.',F(P(t.u1,t.n))+' %',`${t.u1} od ${t.n} škola · <b class="nj">nije upisalo: ${t.n-t.u1}</b>`,P(t.u1,t.n))}
+${tile('Ažurirano 2026./2027.',F(P(t.u2,t.n))+' %',`${t.u2} od ${t.n} škola · <b class="nj">nije ažuriralo: ${t.n-t.u2}</b>`,P(t.u2,t.n))}
+${tile('Osnivački akt u redu',F(P(t.a,t.n))+' %',`${t.a} od ${t.n} škola · <b class="nj">za dostaviti: ${t.n-t.a}</b>`,P(t.a,t.n))}</div>`}
+const pc=(a,n)=>`<div class="pc"><b>${F(P(a,n))} %</b><div class="meter"><i style="width:${P(a,n)}%"></i></div><span class="nj">${n-a?'nije '+(n-a):'<b>sve</b>'}</span></div>`;
 function overview(){const t=stat(allS());let h=tiles(t,'cijela Hrvatska');
 h+=`<h2>Po županijama</h2><table><thead><tr><th>Županija</th><th class="r hm">Škola</th><th>Upis 2025./26.</th><th>Ažur. 2026./27.</th><th>Osnivački akt</th></tr></thead><tbody>`;
 J.D.forEach((d,i)=>{const c=stat(d.s);h+=`<tr class="cz" tabindex="0" data-i="${i}"><td class="zn">${E(d.z.replace(' županija',''))}</td><td class="r hm">${c.n}</td><td>${pc(c.u1,c.n)}</td><td>${pc(c.u2,c.n)}</td><td>${pc(c.a,c.n)}</td></tr>`});
