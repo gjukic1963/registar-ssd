@@ -45,6 +45,7 @@ ul.sk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padd
 ul.sk b{font-weight:600;font-size:15px;line-height:1.35}
 ul.sk .m{grid-column:1;font-size:13px;color:var(--mute)}
 ul.sk .why{grid-column:1/-1;font-size:13.5px;line-height:1.4}
+ul.sk .ob{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--mute)}
 .st{grid-row:1/span 2;grid-column:2;align-self:start;font:600 12.5px Inter,sans-serif;padding:3px 9px;border-radius:12px;white-space:nowrap}
 .st.ok{background:var(--goodbg);color:var(--good)}.st.no{background:var(--badbg);color:var(--bad)}.st.na{background:var(--nonebg);color:var(--mute)}
 .empty{padding:24px 0;color:var(--mute)}
@@ -113,7 +114,9 @@ const why=s=>{
 const lab=S=>S.v==='a'?{g:'Ažurirale',b:'Nisu ažurirale',n0:''}:{g:'Zadovoljava',b:'Ne zadovoljava',n0:'Nema akta'};
 const stack=(c,t)=>`<div class="stack" role="img" aria-label="${esc(Object.entries(lab(S)).filter(([k,v])=>v).map(([k,v])=>v+' '+c[k]).join(', '))}">${['g','b','n0'].filter(k=>c[k]).map(k=>`<i class="${k}" style="width:${c[k]/t*100}%"></i>`).join('')}</div>`;
 const legend=()=>{const L=lab(S);return `<div class="legend">${[['g','var(--good)'],['b','var(--bad)'],['n0','var(--none)']].filter(([k])=>L[k]).map(([k,c])=>`<span style="--c:${c}">${L[k]}</span>`).join('')}</div>`};
-const item=(s,q,z)=>{const w=why(s);return `<li><b>${hl(s[0],q)}</b>${badge(s)}<span class="m">${hl(s[1],q)}${s[2]?' · ŠSD '+hl(s[2],q):''}${s[7]?' · osnovan '+esc(s[7]):''}${z?' · '+esc(short(z)):''}${s[6]?' · posebna skupina ('+PG[s[6]]+')':''}</span>${w?`<span class="why">${esc(w)}</span>`:''}</li>`};
+const dat=t=>t.split(',').map(x=>x.trim()).join(', ');
+const ob=s=>{const t=cls(s)==='g'?'':S.v==='a'?s[8]:s[9];return t?`<span class="ob">${S.v==='a'?'Obavijest o ažuriranju':'Obavijest o osnivačkom aktu'} poslana: ${esc(dat(t))}</span>`:''};
+const item=(s,q,z)=>{const w=why(s);return `<li><b>${hl(s[0],q)}</b>${badge(s)}<span class="m">${hl(s[1],q)}${s[2]?' · ŠSD '+hl(s[2],q):''}${s[7]?' · osnovan '+esc(s[7]):''}${z?' · '+esc(short(z)):''}${s[6]?' · posebna skupina ('+PG[s[6]]+')':''}</span>${w?`<span class="why">${esc(w)}</span>`:''}${ob(s)}</li>`};
 const BOOMED=new Set();
 function boom(key){if(BOOMED.has(key)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;BOOMED.add(key);
 const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(c);
@@ -156,8 +159,8 @@ function render(){
   M.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{S.f=b.dataset.f;save();render()}));
  }
  $('foot').innerHTML=S.v==='a'
- ?'<p><b>Drugo ažuriranje</b>: na početku svake školske godine škola u Portalu školskog sporta (Registar) potvrđuje podatke ŠSD-a, upisuje broj učenika tekuće školske godine i sprema promjene (POHRANI).</p><p>Izvor: izvoz iz Registra ŠSD, Hrvatski školski sportski savez. Podaci se osvježavaju svakodnevno.</p>'
- :'<p><b>Osnivački akt</b> je Odluka o osnivanju ŠSD-a ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD, s datumom osnivanja i potpisom ravnatelja ili predsjednika školskog odbora. Dokument se učitava u Registar na Portalu školskog sporta.</p><p>Izvor: pregled dokumenata u Registru ŠSD, Hrvatski školski sportski savez. Podaci se osvježavaju svakodnevno.</p>';
+ ?'<p><b>Drugo ažuriranje</b>: na početku svake školske godine škola u Portalu školskog sporta (Registar) potvrđuje podatke ŠSD-a, upisuje broj učenika tekuće školske godine i sprema promjene (POHRANI).</p><p>Uz školu koja još nije ažurirala naveden je datum svake obavijesti koju joj je Savez poslao e-poštom.</p><p>Izvor: izvoz iz Registra ŠSD, Hrvatski školski sportski savez. Podaci se osvježavaju svakodnevno.</p>'
+ :'<p><b>Osnivački akt</b> je Odluka o osnivanju ŠSD-a ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD, s datumom osnivanja i potpisom ravnatelja ili predsjednika školskog odbora. Dokument se učitava u Registar na Portalu školskog sporta.</p><p>Uz školu bez valjanog akta naveden je datum svake obavijesti koju joj je Savez poslao e-poštom.</p><p>Izvor: pregled dokumenata u Registru ŠSD, Hrvatski školski sportski savez. Podaci se osvježavaju svakodnevno.</p>';
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{S.v=b.dataset.v;save();render()}));
 $('zs').addEventListener('change',e=>{S.z=e.target.value;S.f='ne';save();render()});
