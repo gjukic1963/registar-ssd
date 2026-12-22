@@ -55,13 +55,16 @@ button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radi
 (async()=>{
 let J;try{J=await (await fetch('data.json',{cache:'no-store'})).json()}catch(e){document.getElementById('list').innerHTML='<div class="empty">Podaci se nisu učitali. Osvježi stranicu.</div>';return}
 const D=J.D;
+// ugašene škole: ne računaju se (data.json se svakodnevno osvježava iz portala, zato popis stoji ovdje)
+const UG=['CENTAR ZA ODGOJ I OBRAZOVANJE LUG'];
+D.forEach(x=>{const n=x.s.length;x.s=x.s.filter(s=>!UG.includes(s[0].trim()));x.t-=n-x.s.length});
 document.getElementById('upd').textContent='Ažurirano: '+J.upd;document.getElementById('upd2').textContent=J.upd;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const hl=(s,q)=>{if(!q)return esc(s);const f=fold(s),i=f.indexOf(q);if(i<0)return esc(s);return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
 const N=D.reduce((a,x)=>a+x.s.length,0),T=D.reduce((a,x)=>a+x.t,0),mx=Math.max(...D.map(x=>x.s.length));
 document.getElementById('big').textContent=N;
-document.getElementById('sub').textContent=`od ${T} škola nije ažuriralo registar (${(N/T*100).toFixed(1).replace('.',',')} %)`;
+document.getElementById('sub').textContent=`od ${T} škola nije ažuriralo registar (${(N/T*100).toFixed(1).replace('.',',')} %). Ugašene škole (${UG.length}) nisu uračunate: Centar za odgoj i obrazovanje Lug, Bregana.`;
 document.getElementById('b0').style.width=(N/T*100)+'%';
 const L=document.getElementById('list'),Q=document.getElementById('q');
 function render(){

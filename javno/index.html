@@ -115,7 +115,7 @@ ul.sk .m{font-size:13px;color:var(--mute)}
 </div></details>
 <div class="ctl"><select id="zs" aria-label="Županija"></select><input id="q" type="search" placeholder="Traži školu, mjesto ili ŠSD…" aria-label="Traži školu, mjesto ili ŠSD"></div>
 <div id="out" aria-live="polite"></div>
-<p class="note">Upis 2025./2026. znači da je škola u toj godini upisala ŠSD u registar (prvo ažuriranje). Ažuriranje 2026./2027. znači da je škola ove godine potvrdila podatke i upisala broj učenika. Osnivački akt je u redu kad je dostavljena Odluka o osnivanju ŠSD-a ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD. Kod obavijesti je naveden samo datum kad je škola e-mailom obaviještena da treba ažurirati podatke ili dostaviti akt. Kako upisati i ažurirati podatke, pročitajte u <a href="#upute">uputama za škole</a>. Glazbene, plesne i umjetničke škole bez ŠSD-a prikazane su zasebno i ne ulaze u postotke; čim upišu ŠSD, ulaze u redovni obračun.</p>
+<p class="note">Upis 2025./2026. znači da je škola u toj godini upisala ŠSD u registar (prvo ažuriranje). Ažuriranje 2026./2027. znači da je škola ove godine potvrdila podatke i upisala broj učenika. Osnivački akt je u redu kad je dostavljena Odluka o osnivanju ŠSD-a ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD. Kod obavijesti je naveden samo datum kad je škola e-mailom obaviještena da treba ažurirati podatke ili dostaviti akt. Kako upisati i ažurirati podatke, pročitajte u <a href="#upute">uputama za škole</a>. Glazbene, plesne i umjetničke škole bez ŠSD-a prikazane su zasebno i ne ulaze u postotke; čim upišu ŠSD, ulaze u redovni obračun. Ni ugašene škole ne ulaze u postotke.</p>
 </main>
 <script>
 const CK='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--goodbg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -139,20 +139,21 @@ J.D.forEach((d,i)=>{const c=stat(d.s);h+=`<tr class="cz" tabindex="0" data-i="${
 h+=`</tbody><tfoot><tr><td>Hrvatska</td><td class="r hm">${t.n}</td><td>${pc(t.u1,t.n)}</td><td>${pc(t.u2,t.n)}</td><td>${pc(t.a,t.n)}</td></tr></tfoot></table>`;return h}
 const st=(ok,txt)=>ok?`<span class="st ok">${CK}OK</span>`:`<span class="st no">${AL}${txt}</span>`;
 function row(s,showZ){const ob=!s[5]&&s[6]?`<span class="ob">Obavijest o dostavi poslana: ${E(s[6].split(',').map(x=>x.trim().replace(/\.?$/,'.')).join(', '))}</span>`:'';
-return `<li><div><b>${E(s[0])}</b><span class="m">${E(s[1])}${showZ?' · '+E(s[9].replace(' županija','')):''} · ${s[2]?'ŠSD „'+E(s[2])+'”':'ŠSD nije upisan'}${s[10]?' · osnovan '+E(s[10]):''}</span></div>
+return `<li><div><b>${E(s[0])}</b><span class="m">${E(s[1])}${showZ?' · '+E(s[9].replace(' županija','')):''} · ${s[2]?'ŠSD „'+E(s[2])+'”':'ŠSD nije upisan'}${s[10]?' · osnovan '+E(s[10]):''}</span></div>${s[7]==='U'?'<div><span class="m"><b>Ugašena škola</b>Izvan obračuna</span></div></li>':`
 <div><span class="lab">Upis 2025./2026.</span>${st(s[3],'potrebno ažurirati')}</div>
 <div><span class="lab">Ažuriranje 2026./2027.</span>${st(s[4],'potrebno ažurirati')}${!s[4]&&s[8]?`<span class="ob">Obavijest o ažuriranju poslana: ${E(s[8].split(',').map(x=>x.trim().replace(/\.?$/,'.')).join(', '))}</span>`:''}</div>
-<div><span class="lab">Osnivački akt</span>${st(s[5],'potrebno dostaviti')}${ob}</div></li>`}
+<div><span class="lab">Osnivački akt</span>${st(s[5],'potrebno dostaviti')}${ob}</div></li>`}`}
 const HD='<div class="hd" aria-hidden="true"><span>Škola</span><span>Upis 2025./26.</span><span>Ažur. 2026./27.</span><span>Osnivački akt</span></div>';
 const FL={sve:()=>1,az:s=>!s[3]||!s[4],akt:s=>!s[5],ok:s=>s[3]&&s[4]&&s[5]};
 function chips(list){const c=k=>list.filter(FL[k]).length;return `<div class="chips" role="group" aria-label="Filtar">${[['sve','Sve'],['ok','Sve u redu'],['az','Potrebno ažurirati'],['akt','Potrebno dostaviti akt']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${l} (${c(k)})</button>`).join('')}</div>`}
-function county(i){const d=J.D[i],m=d.s.filter(s=>!s[7]).map(s=>[...s.slice(0,9),...Array(9-Math.min(9,s.length)).fill(''),d.z,s[9]||'']),pg=d.s.filter(s=>s[7]);const t=stat(d.s);
+function county(i){const d=J.D[i],m=d.s.filter(s=>!s[7]).map(s=>[...s.slice(0,9),...Array(9-Math.min(9,s.length)).fill(''),d.z,s[9]||'']),pg=d.s.filter(s=>s[7]&&s[7]!=='U'),ug=d.s.filter(s=>s[7]==='U');const t=stat(d.s);
 let h=`<button class="back" data-back>← Sve županije</button><h2>${E(d.z)}</h2>`+tiles(t,'u županiji');
 if(d.l||(d.m&&d.m.length))h+=`<div class="zb">${d.l?`<div class="zl"><label class="pv"><input type="checkbox" class="potv"> Učitelj/profesor sam TZK u školi u ovoj županiji</label><a class="btn" href="#" data-l="${E(d.l)}" aria-disabled="true" target="_blank" rel="noopener">Ovdje preuzmite link za ostavljanje podataka ↗</a><small class="nt">Prijavu odobrava tajnik županijskog saveza. Obrazac je namijenjen isključivo učiteljima i profesorima TZK.</small></div>`:''}${d.m&&d.m.length?`<span class="em">E-mail županijskog saveza: ${d.m.map(m=>`<a href="mailto:${E(m)}">${E(m)}</a>`).join(', ')}</span>`:''}</div>`;
 if(t.ob)h+=`<p class="s" style="color:var(--mute);font-size:14px;margin:4px 0 0">Obavijest o dostavi osnivačkog akta dobilo je ${t.ob} škola bez valjanog akta.</p>`;
 h+=chips(m);const L=m.filter(FL[S.f]);const cel=!L.length&&(S.f==='az'||S.f==='akt')&&m.length;if(cel)CEL=i+'|'+S.f;
 h+=cel?'<p class="slavi">🎉 Fantastično, za ovaj filtar nema nijedne škole koju možemo pokazati, slavimo!!</p>':HD+(L.length?`<ul class="sk">${L.map(s=>row(s,0)).join('')}</ul>`:'<p class="empty">Nema škola za ovaj filtar.</p>');
-if(pg.length)h+=`<div class="pos"><h3>Izvan obračuna (${pg.length})</h3><p>Glazbene, plesne i umjetničke škole koje još nemaju ŠSD. Prikazane su radi cjelovitosti i ne ulaze u postotke.</p><ul>${pg.map(s=>`<li>${E(s[0])}, ${E(s[1])}</li>`).join('')}</ul></div>`;return h}
+if(pg.length)h+=`<div class="pos"><h3>Izvan obračuna (${pg.length})</h3><p>Glazbene, plesne i umjetničke škole koje još nemaju ŠSD. Prikazane su radi cjelovitosti i ne ulaze u postotke.</p><ul>${pg.map(s=>`<li>${E(s[0])}, ${E(s[1])}</li>`).join('')}</ul></div>`;
+if(ug.length)h+=`<div class="pos"><h3>Ugašene škole (${ug.length})</h3><p>Škole koje više ne rade. Prikazane su radi cjelovitosti i ne ulaze u postotke.</p><ul>${ug.map(s=>`<li>${E(s[0])}, ${E(s[1])}</li>`).join('')}</ul></div>`;return h}
 function search(q){const n=N(q),L=allS().filter(s=>N(s[0]+' '+s[1]+' '+s[2]).includes(n)&&(!S.z||s[9]===J.D[+S.z].z));
 return `<h2>Rezultati pretrage (${L.length})</h2>`+(L.length?HD+`<ul class="sk">${L.slice(0,300).map(s=>row(s,!S.z)).join('')}</ul>`+(L.length>300?'<p class="empty">Prikazano prvih 300 – suzite pretragu.</p>':''):'<p class="empty">Nema škole koja odgovara upitu.</p>')}
 
