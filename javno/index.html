@@ -61,6 +61,7 @@ ul.sk .m{font-size:13px;color:var(--mute)}
 .st svg{width:14px;height:14px;flex:none}
 .st.ok{background:var(--goodbg);color:var(--good)}
 .st.no{background:var(--badbg);color:var(--bad)}
+.st.pr{background:var(--warnbg);color:var(--warn)}
 .ob{display:block;font-size:12.5px;color:var(--warn);margin-top:4px;line-height:1.35}
 @media(max-width:820px){.hd{display:none}ul.sk li{grid-template-columns:1fr 1fr 1fr}ul.sk li>div:first-child{grid-column:1/-1}.lab{display:block;margin-bottom:2px}}
 @media(max-width:480px){ul.sk li{grid-template-columns:1fr;gap:4px}ul.sk li>div+div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px}ul.sk li>div+div .lab{margin:0}ul.sk .ob{flex-basis:100%;text-align:right;margin-top:0}}
@@ -115,7 +116,7 @@ ul.sk .m{font-size:13px;color:var(--mute)}
 </div></details>
 <div class="ctl"><select id="zs" aria-label="Županija"></select><input id="q" type="search" placeholder="Traži školu, mjesto ili ŠSD…" aria-label="Traži školu, mjesto ili ŠSD"></div>
 <div id="out" aria-live="polite"></div>
-<p class="note">Upis 2025./2026. znači da je škola u toj godini upisala ŠSD u registar (prvo ažuriranje). Ažuriranje 2026./2027. znači da je škola ove godine potvrdila podatke i upisala broj učenika. Osnivački akt je u redu kad je dostavljena Odluka o osnivanju ŠSD-a ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD. Kod obavijesti je naveden samo datum kad je škola e-mailom obaviještena da treba ažurirati podatke ili dostaviti akt. Kako upisati i ažurirati podatke, pročitajte u <a href="#upute">uputama za škole</a>. Glazbene, plesne i umjetničke škole bez ŠSD-a prikazane su zasebno i ne ulaze u postotke; čim upišu ŠSD, ulaze u redovni obračun. Ni ugašene škole ne ulaze u postotke.</p>
+<p class="note">Upis 2025./2026. znači da je škola u toj godini upisala ŠSD u registar (prvo ažuriranje). Žuta oznaka „Nisu ažurirali” znači da škola to nije učinila u toj školskoj godini, koja je završena, pa se više ne može nadoknaditi. Ažuriranje 2026./2027. znači da je škola ove godine potvrdila podatke i upisala broj učenika. Osnivački akt je u redu kad je dostavljena Odluka o osnivanju ŠSD-a ili Poslovnik/Pravilnik u kojem školski odbor osniva ŠSD. Kod obavijesti je naveden samo datum kad je škola e-mailom obaviještena da treba ažurirati podatke ili dostaviti akt. Kako upisati i ažurirati podatke, pročitajte u <a href="#upute">uputama za škole</a>. Glazbene, plesne i umjetničke škole bez ŠSD-a prikazane su zasebno i ne ulaze u postotke; čim upišu ŠSD, ulaze u redovni obračun. Ni ugašene škole ne ulaze u postotke.</p>
 </main>
 <script>
 const CK='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.4 8.3l2.3 2.3 4.9-5" fill="none" stroke="var(--goodbg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -138,13 +139,15 @@ h+=`<h2>Po županijama</h2><table><thead><tr><th>Županija</th><th class="r hm">
 J.D.forEach((d,i)=>{const c=stat(d.s);h+=`<tr class="cz" tabindex="0" data-i="${i}"><td class="zn">${E(d.z.replace(' županija',''))}</td><td class="r hm">${c.n}</td><td>${pc(c.u1,c.n)}</td><td>${pc(c.u2,c.n)}</td><td>${pc(c.a,c.n)}</td></tr>`});
 h+=`</tbody><tfoot><tr><td>Hrvatska</td><td class="r hm">${t.n}</td><td>${pc(t.u1,t.n)}</td><td>${pc(t.u2,t.n)}</td><td>${pc(t.a,t.n)}</td></tr></tfoot></table>`;return h}
 const st=(ok,txt)=>ok?`<span class="st ok">${CK}OK</span>`:`<span class="st no">${AL}${txt}</span>`;
+// prošla školska godina: više se ne može ispraviti → žuta oznaka (Goran 25.12.2026.); kad se uvede 2027./2028., i 2026./2027. prelazi u žutu
+const stp=ok=>ok?`<span class="st ok">${CK}OK</span>`:`<span class="st pr">– Nisu ažurirali</span>`;
 function row(s,showZ){const ob=!s[5]&&s[6]?`<span class="ob">Obavijest o dostavi poslana: ${E(s[6].split(',').map(x=>x.trim().replace(/\.?$/,'.')).join(', '))}</span>`:'';
 return `<li><div><b>${E(s[0])}</b><span class="m">${E(s[1])}${showZ?' · '+E(s[9].replace(' županija','')):''} · ${s[2]?'ŠSD „'+E(s[2])+'”':'ŠSD nije upisan'}${s[10]?' · osnovan '+E(s[10]):''}</span></div>${s[7]==='U'?'<div><span class="m"><b>Ugašena škola</b>Izvan obračuna</span></div></li>':`
-<div><span class="lab">Upis 2025./2026.</span>${st(s[3],'potrebno ažurirati')}</div>
+<div><span class="lab">Upis 2025./2026.</span>${stp(s[3])}</div>
 <div><span class="lab">Ažuriranje 2026./2027.</span>${st(s[4],'potrebno ažurirati')}${!s[4]&&s[8]?`<span class="ob">Obavijest o ažuriranju poslana: ${E(s[8].split(',').map(x=>x.trim().replace(/\.?$/,'.')).join(', '))}</span>`:''}</div>
 <div><span class="lab">Osnivački akt</span>${st(s[5],'potrebno dostaviti')}${ob}</div></li>`}`}
 const HD='<div class="hd" aria-hidden="true"><span>Škola</span><span>Upis 2025./26.</span><span>Ažur. 2026./27.</span><span>Osnivački akt</span></div>';
-const FL={sve:()=>1,az:s=>!s[3]||!s[4],akt:s=>!s[5],ok:s=>s[3]&&s[4]&&s[5]};
+const FL={sve:()=>1,az:s=>!s[4],akt:s=>!s[5],ok:s=>s[3]&&s[4]&&s[5]};
 function chips(list){const c=k=>list.filter(FL[k]).length;return `<div class="chips" role="group" aria-label="Filtar">${[['sve','Sve'],['ok','Sve u redu'],['az','Potrebno ažurirati'],['akt','Potrebno dostaviti akt']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${l} (${c(k)})</button>`).join('')}</div>`}
 function county(i){const d=J.D[i],m=d.s.filter(s=>!s[7]).map(s=>[...s.slice(0,9),...Array(9-Math.min(9,s.length)).fill(''),d.z,s[9]||'']),pg=d.s.filter(s=>s[7]&&s[7]!=='U'),ug=d.s.filter(s=>s[7]==='U');const t=stat(d.s);
 let h=`<button class="back" data-back>← Sve županije</button><h2>${E(d.z)}</h2>`+tiles(t,'u županiji');
